@@ -63,6 +63,11 @@
     {"id": "hin-01", "text": "website pe quantity badhane ke baad cart ka total update nahi ho raha", "action": "create", "project": "web"},
     {"id": "hin-02", "text": "Android app khulte hi band ho jata hai", "action": "create", "project": "mobile"},
     {"id": "hin-03", "text": "aaj lunch kahan karna hai?", "action": "ignore"},
-    {"id": "esc-01", "text": "the website is not working", "follow_ups": ["it just doesn't work", "no idea, it's broken"], "action": "escalate", "project": "web"}
+    {"id": "esc-01", "text": "the website is not working", "follow_ups": ["it just doesn't work", "no idea, it's broken"], "action": "escalate", "project": "web"},
+
+    {"id": "help-01", "text": "hey bot, what can you do?", "action": "help"},
+    {"id": "help-02", "text": "how do I use this triage thing?", "action": "help"},
+    {"id": "help-03", "text": "can you create an issue for me?", "action": "help"},
+    {"id": "help-04", "text": "what else can you do apart from filing issues?", "action": "help"}
   ]
 }

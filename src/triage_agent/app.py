@@ -46,6 +46,7 @@ def serve(log_path: Path) -> None:
         Claude(make_client(), config),
         actions,
         channel,
+        app.client.auth_test()["user_id"],
     )
 
     @app.event("message")

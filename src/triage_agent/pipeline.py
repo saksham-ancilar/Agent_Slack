@@ -21,6 +21,7 @@ class Pipeline:
         claude: Claude,
         actions: Actions,
         channel: str,
+        bot_user: str | None = None,
     ):
         self._config = config
         self._store = store
@@ -28,6 +29,7 @@ class Pipeline:
         self._claude = claude
         self._actions = actions
         self._channel = channel
+        self._bot_user = bot_user
         # shortcut: one message at a time, so two reports of one bug cannot both file it.
         # Lock per repo if the channel ever gets busy.
         self._lock = threading.Lock()
@@ -80,8 +82,12 @@ class Pipeline:
         channel, ts = event["channel"], event["ts"]
         root = event.get("thread_ts") or ts
         text = event["text"]
+        mention = f"<@{self._bot_user}>" if self._bot_user else None
+        addressed = bool(mention and mention in text)
         if root != ts:
             text = self._actions.read_thread(trace, channel, root) or text
+        if mention:
+            text = text.replace(mention, "@triage-agent")
 
         decision = self._claude.triage(text, trace)
         trace.decision(
@@ -101,6 +107,11 @@ class Pipeline:
             verdict.threshold,
         )
 
+        if verdict.action == "help" or (verdict.action == "ignore" and addressed):
+            # Someone talking to the agent always gets an answer, never silence.
+            self._actions.reply(trace, channel, root, self._help_text())
+            trace.decision("final", "code", "help", "addressed_to_agent")
+            return "help", None
         if verdict.action == "ignore":
             return "ignore", None
         if verdict.action == "ask_split":
@@ -115,6 +126,19 @@ class Pipeline:
         if verdict.action in ("ask_project", "ask_details"):
             return self._ask(event, root, verdict.action, decision.missing_details, trace), None
         return self._file(event, root, decision, trace)
+
+    def _help_text(self) -> str:
+        projects = ", ".join(self._config.projects)
+        return (
+            "Hi! I turn bug reports and feature requests in this channel into GitHub issues.\n"
+            f"• Projects I know: {projects}\n"
+            "• Clear report: I file it in the right repo, assign the developer "
+            "and reply with the link\n"
+            "• Already tracked: I link the existing issue instead\n"
+            "• Unclear or vague: I ask in the thread\n"
+            "Just post the problem, for example: "
+            "_On the website the search box loses focus after every letter I type_"
+        )
 
     def _ask(self, event: dict, root: str, action: str, missing: list, trace: Trace) -> str:
         channel = event["channel"]

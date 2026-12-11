@@ -25,7 +25,7 @@ class Oracle:
         first_turn = action == "create" and "follow_ups" in self.case and "agent:" not in thread
         project = self.case.get("project")
         return TriageDecision(
-            category="chat" if action == "ignore" else "bug",
+            category={"ignore": "chat", "help": "help"}.get(action, "bug"),
             actionable_confidence=0.9,
             project_key=None if action == "ask_project" or first_turn else project,
             project_confidence=0.9,
