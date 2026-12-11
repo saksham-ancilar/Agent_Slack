@@ -1,10 +1,13 @@
 """Claude's two judgments. Each call is structured, logged with tokens and cost, and never acts."""
 
+import os
 from time import monotonic
 
+import anthropic
 from pydantic import BaseModel
 
 from . import prompts
+from .cli_backend import CliClient
 from .config import Config
 from .log import Trace
 from .models import DuplicateDecision, TriageDecision
@@ -12,6 +15,11 @@ from .models import DuplicateDecision, TriageDecision
 
 class NoDecision(RuntimeError):
     """Claude returned no usable structured answer (refusal or cut off)."""
+
+
+def make_client():
+    """The API when a key is set, otherwise the local Claude Code login."""
+    return anthropic.Anthropic() if os.environ.get("ANTHROPIC_API_KEY") else CliClient()
 
 
 class Claude:

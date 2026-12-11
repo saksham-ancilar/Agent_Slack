@@ -3,7 +3,6 @@
 import os
 from pathlib import Path
 
-import anthropic
 from dotenv import load_dotenv
 from github import Auth, Github
 from slack_bolt import App
@@ -12,7 +11,7 @@ from slack_bolt.adapter.socket_mode import SocketModeHandler
 from .actions import Actions
 from .config import load_config
 from .github_io import GitHubIssues
-from .llm import Claude
+from .llm import Claude, make_client
 from .log import EventLog
 from .pipeline import Pipeline
 from .slack_io import SlackThreads
@@ -44,7 +43,7 @@ def serve(log_path: Path) -> None:
         # Separate state per mode, so a dry run never hides a message from the live run.
         Store("state-dry.db" if dry_run else "state.db"),
         EventLog(log_path, config.pricing, dry_run),
-        Claude(anthropic.Anthropic(), config),
+        Claude(make_client(), config),
         actions,
         channel,
     )

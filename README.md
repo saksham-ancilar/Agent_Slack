@@ -51,7 +51,7 @@ Create a fine-grained token limited to the test repos with **Issues: read and wr
 
 ### Claude
 
-Set `ANTHROPIC_API_KEY`.
+Set `ANTHROPIC_API_KEY`. Without a key, the agent and evals call the logged-in `claude` CLI instead, which uses that account's plan.
 
 ## Run
 

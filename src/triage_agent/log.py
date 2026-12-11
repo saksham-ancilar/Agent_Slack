@@ -125,7 +125,10 @@ class Trace:
         """usage holds the API's token counts. cost_usd is null for an unpriced model."""
         tokens = {name: usage.get(name) or 0 for name in _TOKEN_FIELDS}
         price = self._log.pricing.get(model)
-        cost = estimate_cost(price, tokens) if price else None
+        # The CLI backend reports its own list-price cost; the API does not.
+        cost = usage.get("cost_usd")
+        if cost is None and price:
+            cost = estimate_cost(price, tokens)
         call = {**tokens, "cost_usd": cost}
         self._llm_calls.append(call)
         shown = "unknown" if cost is None else f"${cost:.4f}"
