@@ -11,7 +11,7 @@ Agent that reads a test Slack channel, triages each message, files GitHub issues
 - Never commit to `main` directly. One feature branch per change: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`, `refactor/…`.
 - Conventional Commits: `type(scope): summary`, imperative mood, ≤72 chars.
 - Before every commit, invoke the `caveman:caveman-commit` skill to write the message. Always include a body, even for small changes: say what changed and why it was needed, in clear full sentences. The no-attribution rule above still applies.
-- Open a PR with `gh pr create` for every branch. Never merge; the user merges.
+- Open a PR with `gh pr create` for every branch. Before every `gh pr create` or `gh pr edit`, invoke the `pr-writer` skill to check the diff and write the title and description. Never merge; the user merges.
 
 ## Architecture rules
 - Claude decides; code enforces. Claude returns structured decisions only. Project→repo→assignee mapping, confidence thresholds, allowlists, and idempotency live in code (`config/projects.yaml`, `src/triage_agent/rules.py`).
