@@ -69,6 +69,15 @@ Every decision, Claude call and Slack or GitHub call is a JSON line in `logs/age
 uv run triage report [--since 2026-12-11] [--json]
 ```
 
+To share with someone non-technical, write a web page they can open in any browser:
+
+```
+uv run triage report --html agent-log.html
+open agent-log.html
+```
+
+It lists each message with its result, every decision and its reason, each Slack and GitHub call, tokens and estimated cost. Secrets are removed before anything is logged.
+
 Costs are estimates from the prices in `config/projects.yaml`; the Anthropic console holds the billed figure.
 
 ## Tests and evals

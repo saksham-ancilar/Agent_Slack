@@ -46,6 +46,8 @@ Claude has no tools and never chooses a repo, assignee or channel, so an injecte
 
 One run per variant, `claude-sonnet-5-5` through the Claude Code CLI backend, 2026-12-11. Full results are in `evals/results/`. Latency includes CLI start-up and two runs sharing the machine; the CLI's token counts and cost can differ from direct API calls.
 
+These numbers are for Claude. The free Groq backend (`openai/gpt-oss-120b`) was tested live in Slack, including a duplicate link, but has not been run through the evals.
+
 **What changed the score.** Baseline ignored all four vague reports, so it never asked for details, and two follow-up cases failed with it. Project descriptions and an explicit definition of "vague" fixed that.
 
 **Remaining miss.** `vague-04`, "app is broken again, please fix": the agent asked which project instead of asking for details. Both questions are reasonable, since "app" can mean the web app, so the prompt was not tuned to this case.
