@@ -11,6 +11,7 @@ class TriageDecision(BaseModel):
     project_key: str | None
     project_confidence: float
     is_vague: bool
+    has_multiple_issues: bool
     missing_details: list[str]
     title: str
     body: str

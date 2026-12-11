@@ -68,9 +68,7 @@ def run_case(case: dict, issues: list[dict], config: Config, claude, log: EventL
     pipeline = Pipeline(config, Store(":memory:"), log, claude, actions, CHANNEL)
 
     outcome = None
-    for ts, text in enumerate([case["text"], case.get("follow_up")], start=1):
-        if text is None:
-            break
+    for ts, text in enumerate([case["text"], *case.get("follow_ups", [])], start=1):
         slack.lines.append(f"reporter U1: {text}")
         event = {"channel": CHANNEL, "ts": str(ts), "user": "U1", "text": text}
         if ts > 1:

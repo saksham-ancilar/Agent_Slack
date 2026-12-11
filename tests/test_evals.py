@@ -22,14 +22,15 @@ class Oracle:
 
     def triage(self, thread, trace):
         action = self.case["action"]
-        first_turn = "follow_up" in self.case and "agent:" not in thread
+        first_turn = action == "create" and "follow_ups" in self.case and "agent:" not in thread
         project = self.case.get("project")
         return TriageDecision(
             category="chat" if action == "ignore" else "bug",
             actionable_confidence=0.9,
             project_key=None if action == "ask_project" or first_turn else project,
             project_confidence=0.9,
-            is_vague=action == "ask_details",
+            is_vague=action in ("ask_details", "escalate"),
+            has_multiple_issues=action == "ask_split",
             missing_details=[],
             title="t",
             body="b",

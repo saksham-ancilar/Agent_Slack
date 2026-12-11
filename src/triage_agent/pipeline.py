@@ -103,6 +103,15 @@ class Pipeline:
 
         if verdict.action == "ignore":
             return "ignore", None
+        if verdict.action == "ask_split":
+            self._actions.reply(
+                trace,
+                channel,
+                root,
+                "That looks like more than one issue. Please post each as its own message.",
+            )
+            self._store.resolve(channel, root)
+            return "ask_split", None
         if verdict.action in ("ask_project", "ask_details"):
             return self._ask(event, root, verdict.action, decision.missing_details, trace), None
         return self._file(event, root, decision, trace)

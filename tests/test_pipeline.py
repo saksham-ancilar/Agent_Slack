@@ -25,6 +25,7 @@ class FakeClaude:
             project_key="web",
             project_confidence=0.9,
             is_vague=False,
+            has_multiple_issues=False,
             missing_details=[],
             title="Checkout broken",
             body="b",
@@ -120,6 +121,13 @@ def test_follow_up_files_and_gives_up_after_two_questions(world):
     claude.triage_changes = {}
     assert pipeline.handle(message("5", "web", thread_ts="4")) == "create"
     assert "slack:C1/4" in github.created[0].body
+
+
+def test_two_issues_in_one_message_asks_to_split(world):
+    pipeline, claude, github, slack = world
+    claude.triage_changes = {"has_multiple_issues": True}
+    assert pipeline.handle(message()) == "ask_split"
+    assert not github.created and "own message" in slack.replies[0]
 
 
 def test_failure_releases_the_message_for_retry(world):

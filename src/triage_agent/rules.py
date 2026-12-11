@@ -7,7 +7,7 @@ from typing import Literal
 from .config import Config
 from .models import DuplicateDecision, TriageDecision
 
-Action = Literal["ignore", "ask_project", "ask_details", "create"]
+Action = Literal["ignore", "ask_split", "ask_project", "ask_details", "create"]
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,8 @@ def judge_triage(decision: TriageDecision, config: Config) -> Verdict:
         return Verdict("ignore", "chat")
     if not actionable >= limits.actionable:
         return Verdict("ignore", "low_actionable_confidence", actionable, limits.actionable)
+    if decision.has_multiple_issues:
+        return Verdict("ask_split", "multiple_issues")
     confidence = decision.project_confidence
     if decision.project_key not in config.projects:
         return Verdict("ask_project", "unknown_project", confidence, limits.project)
