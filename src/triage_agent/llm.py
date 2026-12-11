@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from . import prompts
 from .cli_backend import CliClient
 from .config import Config
+from .groq_backend import GroqClient
 from .log import Trace
 from .models import DuplicateDecision, TriageDecision
 
@@ -18,7 +19,9 @@ class NoDecision(RuntimeError):
 
 
 def make_client():
-    """The API when a key is set, otherwise the local Claude Code login."""
+    """Groq or Anthropic when its key is set, otherwise the local Claude Code login."""
+    if os.environ.get("GROQ_API_KEY"):
+        return GroqClient(os.environ["GROQ_API_KEY"])
     return anthropic.Anthropic() if os.environ.get("ANTHROPIC_API_KEY") else CliClient()
 
 

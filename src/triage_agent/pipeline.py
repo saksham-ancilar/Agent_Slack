@@ -86,7 +86,7 @@ class Pipeline:
         decision = self._claude.triage(text, trace)
         trace.decision(
             "triage",
-            "claude",
+            "model",
             decision.category,
             decision.reasoning,
             decision.project_confidence,
@@ -154,7 +154,7 @@ class Pipeline:
             number = accept_duplicate(judged, [c.number for c in candidates], self._config)
             trace.decision(
                 "dup_judge",
-                "claude",
+                "model",
                 "duplicate" if number else "no_duplicate",
                 judged.reasoning,
                 judged.confidence,

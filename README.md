@@ -51,7 +51,7 @@ Create a fine-grained token limited to the test repos with **Issues: read and wr
 
 ### Claude
 
-Set `ANTHROPIC_API_KEY`. Without a key, the agent and evals call the logged-in `claude` CLI instead, which uses that account's plan.
+Free option: set `GROQ_API_KEY` from console.groq.com, and the judgments run on `openai/gpt-oss-120b`. Otherwise set `ANTHROPIC_API_KEY`. Without a key, the agent and evals call the logged-in `claude` CLI instead, which uses that account's plan.
 
 ## Run
 
