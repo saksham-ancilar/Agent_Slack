@@ -24,7 +24,7 @@ Agent that reads a test Slack channel, triages each message, files GitHub issues
 
 ## Logging (required on every code path)
 Log to `logs/agent.jsonl` and the console. Every line has `ts`, `run_id`, `trace_id`, `channel`, `message_ts`, `dry_run`, `type`. Four types:
-- `decision`: every branch taken, with `decided_by` (`claude` | `code`), `outcome`, `confidence`, `threshold`, `reason`.
+- `decision`: every branch taken, with `decided_by` (`model` | `code`), `outcome`, `confidence`, `threshold`, `reason`.
 - `llm_call`: `model`, `purpose`, input/output/cache tokens, `cost_usd` (estimated, from pricing in `config/projects.yaml`), `latency_ms`, `stop_reason`.
 - `tool_call`: every Slack/GitHub API call with `tool`, redacted `args`, `status` (ok / error / dry_run), `latency_ms`, `result_summary`.
 - `summary`: one per message with final outcome, total tokens, total estimated cost.

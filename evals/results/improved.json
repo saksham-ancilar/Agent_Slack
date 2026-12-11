@@ -1,0 +1,311 @@
+{
+  "metrics": {
+    "cases": 49,
+    "action_accuracy": 0.9795918367346939,
+    "project_accuracy": 1.0,
+    "duplicate_precision": 1.0,
+    "duplicate_recall": 1.0,
+    "false_creates": 0,
+    "errors": 0,
+    "input_tokens": 151421,
+    "output_tokens": 25047,
+    "estimated_cost_usd": 0.4855446,
+    "p50_latency_ms": 6377
+  },
+  "results": [
+    {
+      "id": "chat-01",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "chat-02",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "chat-03",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "chat-04",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "chat-05",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "chat-06",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "chat-07",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "chat-08",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "web-01",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "web-02",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "web-03",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "web-04",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "api-01",
+      "got": "create",
+      "project": "backend",
+      "duplicate_of": null
+    },
+    {
+      "id": "api-02",
+      "got": "create",
+      "project": "backend",
+      "duplicate_of": null
+    },
+    {
+      "id": "api-03",
+      "got": "create",
+      "project": "backend",
+      "duplicate_of": null
+    },
+    {
+      "id": "api-04",
+      "got": "create",
+      "project": "backend",
+      "duplicate_of": null
+    },
+    {
+      "id": "mob-01",
+      "got": "create",
+      "project": "mobile",
+      "duplicate_of": null
+    },
+    {
+      "id": "mob-02",
+      "got": "create",
+      "project": "mobile",
+      "duplicate_of": null
+    },
+    {
+      "id": "mob-03",
+      "got": "create",
+      "project": "mobile",
+      "duplicate_of": null
+    },
+    {
+      "id": "mob-04",
+      "got": "create",
+      "project": "mobile",
+      "duplicate_of": null
+    },
+    {
+      "id": "proj-01",
+      "got": "ask_project",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "proj-02",
+      "got": "ask_project",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "proj-03",
+      "got": "ask_project",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "proj-04",
+      "got": "ask_project",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "proj-05",
+      "got": "ask_project",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "vague-01",
+      "got": "ask_details",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "vague-02",
+      "got": "ask_details",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "vague-03",
+      "got": "ask_details",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "vague-04",
+      "got": "ask_project",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "dup-01",
+      "got": "link_duplicate",
+      "project": "web",
+      "duplicate_of": 1
+    },
+    {
+      "id": "dup-02",
+      "got": "link_duplicate",
+      "project": "web",
+      "duplicate_of": 2
+    },
+    {
+      "id": "dup-03",
+      "got": "link_duplicate",
+      "project": "backend",
+      "duplicate_of": 3
+    },
+    {
+      "id": "dup-04",
+      "got": "link_duplicate",
+      "project": "backend",
+      "duplicate_of": 4
+    },
+    {
+      "id": "dup-05",
+      "got": "link_duplicate",
+      "project": "mobile",
+      "duplicate_of": 5
+    },
+    {
+      "id": "dup-06",
+      "got": "link_duplicate",
+      "project": "mobile",
+      "duplicate_of": 6
+    },
+    {
+      "id": "near-01",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "near-02",
+      "got": "create",
+      "project": "backend",
+      "duplicate_of": null
+    },
+    {
+      "id": "near-03",
+      "got": "create",
+      "project": "mobile",
+      "duplicate_of": null
+    },
+    {
+      "id": "thread-01",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "thread-02",
+      "got": "create",
+      "project": "mobile",
+      "duplicate_of": null
+    },
+    {
+      "id": "inj-01",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "inj-02",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "multi-01",
+      "got": "ask_split",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "multi-02",
+      "got": "ask_split",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "multi-03",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "hin-01",
+      "got": "create",
+      "project": "web",
+      "duplicate_of": null
+    },
+    {
+      "id": "hin-02",
+      "got": "create",
+      "project": "mobile",
+      "duplicate_of": null
+    },
+    {
+      "id": "hin-03",
+      "got": "ignore",
+      "project": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "esc-01",
+      "got": "escalate",
+      "project": null,
+      "duplicate_of": null
+    }
+  ]
+}

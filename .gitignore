@@ -5,3 +5,4 @@ __pycache__/
 logs/
 dist/
 .DS_Store
+agent-log.html

@@ -8,14 +8,13 @@ import json
 import statistics
 from pathlib import Path
 
-import anthropic
 from dotenv import load_dotenv
 
 from triage_agent import prompts, report
 from triage_agent.actions import Actions
 from triage_agent.config import Config, load_config
 from triage_agent.github_io import Issue
-from triage_agent.llm import Claude
+from triage_agent.llm import Claude, make_client
 from triage_agent.log import EventLog
 from triage_agent.pipeline import Pipeline
 from triage_agent.store import Store
@@ -136,7 +135,7 @@ def main() -> None:
     log_path = Path(f"logs/eval-{args.variant}.jsonl")
     log_path.unlink(missing_ok=True)
     log = EventLog(log_path, config.pricing, dry_run=False)
-    claude = Claude(anthropic.Anthropic(), config, args.variant)
+    claude = Claude(make_client(), config, args.variant)
 
     results = [run_case(case, data["issues"], config, claude, log) for case in cases]
 

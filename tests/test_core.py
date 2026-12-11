@@ -6,7 +6,7 @@ import pytest
 from triage_agent.config import load_config
 from triage_agent.log import EventLog
 from triage_agent.models import DuplicateDecision, TriageDecision
-from triage_agent.report import render, summarize
+from triage_agent.report import render, render_html, summarize
 from triage_agent.rules import accept_duplicate, judge_triage
 from triage_agent.store import Store
 
@@ -101,3 +101,5 @@ def test_log_records_cost_redacts_secrets_and_reports(tmp_path):
     assert report["tools"] == {"github.create_issue dry_run": 1}
     assert report["outcomes"] == {"create": 1}
     assert "rules:code=create" in render(report)
+    page = render_html(report)
+    assert "New GitHub issue filed" in page and "clear_report" in page and "abc" not in page
