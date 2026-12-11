@@ -22,14 +22,16 @@ class Store:
             """
         )
 
-    def _run(self, sql: str, *args) -> sqlite3.Cursor:
+    def _run(self, sql: str, *args) -> tuple[list, int]:
+        """Execute and fetch under one lock. Returns (rows, rowcount)."""
         with self._lock:
-            return self._db.execute(sql, args)
+            cursor = self._db.execute(sql, args)
+            return cursor.fetchall(), cursor.rowcount
 
     def claim(self, channel: str, ts: str) -> bool:
         """Atomically take a message. False means it was already taken."""
         sql = "INSERT OR IGNORE INTO messages (channel, ts) VALUES (?, ?)"
-        return self._run(sql, channel, ts).rowcount == 1
+        return self._run(sql, channel, ts)[1] == 1
 
     def finish(self, channel: str, ts: str, outcome: str) -> None:
         self._run(
@@ -42,18 +44,18 @@ class Store:
 
     def ask(self, channel: str, thread_ts: str, author: str) -> int:
         """Record one more clarifying question on a thread and return the round number."""
-        with self._lock:
-            return self._db.execute(
-                "INSERT INTO pending VALUES (?, ?, ?, 1) "
-                "ON CONFLICT (channel, thread_ts) DO UPDATE SET rounds = rounds + 1 "
-                "RETURNING rounds",
-                (channel, thread_ts, author),
-            ).fetchall()[0][0]
+        sql = (
+            "INSERT INTO pending VALUES (?, ?, ?, 1) "
+            "ON CONFLICT (channel, thread_ts) DO UPDATE SET rounds = rounds + 1 "
+            "RETURNING rounds"
+        )
+        return self._run(sql, channel, thread_ts, author)[0][0][0]
 
     def pending(self, channel: str, thread_ts: str) -> tuple[str, int] | None:
         """Return (author, rounds) for a thread awaiting an answer."""
         sql = "SELECT author, rounds FROM pending WHERE channel = ? AND thread_ts = ?"
-        return self._run(sql, channel, thread_ts).fetchone()
+        rows = self._run(sql, channel, thread_ts)[0]
+        return rows[0] if rows else None
 
     def resolve(self, channel: str, thread_ts: str) -> None:
         self._run("DELETE FROM pending WHERE channel = ? AND thread_ts = ?", channel, thread_ts)
