@@ -1,0 +1,33 @@
+projects:
+  web:
+    repo: saksham-ancilar/shopsy-web
+    assignee: saksham-ancilar
+    description: React web storefront for Shopsy. UI, pages, styling, browser behavior.
+    aliases: [website, storefront, web app, frontend]
+  backend:
+    repo: saksham-ancilar/shopsy-backend
+    assignee: saksham-ancilar
+    description: REST API, database, auth, and payment services for Shopsy.
+    aliases: [api, server, database, payments]
+  mobile:
+    repo: saksham-ancilar/shopsy-mobile
+    assignee: saksham-ancilar
+    description: iOS and Android app for Shopsy. Screens, push notifications, app crashes.
+    aliases: [app, ios, android, phone app]
+
+thresholds:
+  actionable: 0.6
+  project: 0.75
+  duplicate: 0.8
+
+max_clarification_rounds: 2
+
+model: claude-sonnet-5-5
+
+# Estimated USD per million tokens.
+pricing:
+  claude-sonnet-5-5:
+    input: 2.0
+    output: 10.0
+    cache_read: 0.10
+    cache_write: 2.50

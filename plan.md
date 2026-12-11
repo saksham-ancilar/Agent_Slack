@@ -76,8 +76,7 @@ src/triage_agent/
   rules.py    (pure decision engine, no I/O)
   github_io.py  slack_io.py  actions.py  (dry-run gate)
   store.py    pipeline.py   app.py (Socket Mode entry)
-  log.py      (decision / llm_call / tool_call / summary events → JSONL + console)
-  cost.py     (tokens → estimated USD from config pricing)
+  log.py      (decision / llm_call / tool_call / summary events, cost estimate → JSONL + console)
   report.py   (decisions, tool usage, tokens, cost summary from logs)
 tests/        rules, store, pipeline with fake Claude/Slack/GitHub
 evals/
@@ -148,7 +147,7 @@ Each step = one feature branch + one PR with Conventional Commit messages. Nothi
 - Anthropic: `ant auth login` or set `ANTHROPIC_API_KEY`.
 - `gh auth login`.
 
-**Step 2 — Logging + cost tracking, config, models, rules, store** (`feat/logging-rules`) — `log.py` (4 event types, JSONL + console), `cost.py`, `report` command, rules engine, sqlite store; pure code + tests, no API.
+**Step 2 — Logging + cost tracking, config, models, rules, store** (`feat/logging-rules`) — `log.py` (4 event types, JSONL + console), cost estimate, `report` command, rules engine, sqlite store; pure code + tests, no API.
 **Step 3 — Claude triage client** (`feat/llm-triage`) — prompts, `messages.parse`, every call emits `llm_call` with tokens + cost.
 **Step 4 — GitHub adapter + dry-run actions** (`feat/github-adapter`) — search, marker check, create, assign, allowlist.
 **Step 5 — Slack Socket Mode app + pipeline + clarification threads** (`feat/slack-app`) — end-to-end in dry-run against test channel.

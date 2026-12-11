@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from triage-agent!")
+"""Slack to GitHub issue triage agent."""
