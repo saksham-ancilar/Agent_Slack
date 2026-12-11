@@ -16,7 +16,13 @@ def main() -> None:
     show.add_argument("--since", help="ISO date or datetime, UTC")
     show.add_argument("--json", action="store_true")
     show.add_argument("--log", type=Path, default=LOG_PATH)
+    commands.add_parser("serve", help="listen on Slack (dry-run unless DRY_RUN=false)")
     args = parser.parse_args()
 
+    if args.command == "serve":
+        from .app import serve
+
+        serve(LOG_PATH)
+        return
     result = report.summarize(args.log, args.since)
     print(json.dumps(result, indent=2) if args.json else report.render(result))
