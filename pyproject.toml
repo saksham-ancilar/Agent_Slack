@@ -1,0 +1,30 @@
+[project]
+name = "triage-agent"
+version = "0.1.0"
+description = "Slack to GitHub issue triage agent"
+readme = "README.md"
+authors = [
+    { name = "sakshampahariya", email = "spahariya@ancilar.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "pydantic>=2.14.4",
+    "pygithub>=2.11.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "slack-bolt>=1.31.1",
+]
+
+[project.scripts]
+triage-agent = "triage_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
