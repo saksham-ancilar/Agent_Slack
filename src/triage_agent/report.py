@@ -102,6 +102,7 @@ PLAIN = {
     "link_duplicate": "Linked to an existing issue",
     "already_filed": "Already filed earlier",
     "ignore": "Ignored (casual chat)",
+    "help": "Explained what the agent does",
     "ask_project": "Asked which project",
     "ask_details": "Asked for more details",
     "ask_split": "Asked to split into separate messages",

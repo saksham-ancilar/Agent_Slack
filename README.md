@@ -7,6 +7,7 @@ Claude decides; code enforces. See [`docs/WRITEUP.md`](docs/WRITEUP.md).
 | Message | What the agent does |
 |---|---|
 | Casual chat | Nothing |
+| Question to the agent, or a mention with no problem | Replies with what it can do |
 | Clear bug or request | Files an issue, assigns it, replies with the link |
 | Already tracked | Replies with the existing issue |
 | Unclear project | Asks which project |

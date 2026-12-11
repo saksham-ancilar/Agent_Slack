@@ -35,6 +35,7 @@ def triage(**changes) -> TriageDecision:
     [
         ({}, "create"),
         ({"category": "chat"}, "ignore"),
+        ({"category": "help"}, "help"),
         ({"actionable_confidence": 0.2}, "ignore"),
         ({"project_key": None}, "ask_project"),
         ({"project_key": "someone-elses-repo"}, "ask_project"),

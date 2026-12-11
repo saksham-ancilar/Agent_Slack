@@ -7,7 +7,7 @@ from typing import Literal
 from .config import Config
 from .models import DuplicateDecision, TriageDecision
 
-Action = Literal["ignore", "ask_split", "ask_project", "ask_details", "create"]
+Action = Literal["help", "ignore", "ask_split", "ask_project", "ask_details", "create"]
 
 
 @dataclass(frozen=True)
@@ -22,6 +22,8 @@ def judge_triage(decision: TriageDecision, config: Config) -> Verdict:
     """Return what to do with a message. "create" still needs the duplicate check."""
     limits = config.thresholds
     actionable = decision.actionable_confidence
+    if decision.category == "help":
+        return Verdict("help", "asked_about_agent")
     if decision.category == "chat":
         return Verdict("ignore", "chat")
     if not actionable >= limits.actionable:

@@ -72,7 +72,7 @@ def world(tmp_path):
     log = EventLog(tmp_path / "log.jsonl", CONFIG.pricing, False, echo=lambda _: None)
     repos = {p.repo for p in CONFIG.projects.values()}
     actions = Actions(github, slack, repos, "C1", dry_run=False)
-    pipeline = Pipeline(CONFIG, Store(":memory:"), log, claude, actions, "C1")
+    pipeline = Pipeline(CONFIG, Store(":memory:"), log, claude, actions, "C1", "UBOT")
     return pipeline, claude, github, slack
 
 
@@ -128,6 +128,21 @@ def test_two_issues_in_one_message_asks_to_split(world):
     claude.triage_changes = {"has_multiple_issues": True}
     assert pipeline.handle(message()) == "ask_split"
     assert not github.created and "own message" in slack.replies[0]
+
+
+@pytest.mark.parametrize(
+    ("category", "text", "outcome"),
+    [
+        ("help", "what can you do?", "help"),
+        ("chat", "<@UBOT> hi", "help"),
+        ("chat", "hi all", "ignore"),
+    ],
+)
+def test_people_talking_to_the_agent_get_an_answer(world, category, text, outcome):
+    pipeline, claude, _, slack = world
+    claude.triage_changes = {"category": category}
+    assert pipeline.handle(message(text=text)) == outcome
+    assert bool(slack.replies) == (outcome == "help")
 
 
 def test_failure_releases_the_message_for_retry(world):

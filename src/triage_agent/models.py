@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 
 class TriageDecision(BaseModel):
-    category: Literal["chat", "bug", "feature"]
+    category: Literal["chat", "help", "bug", "feature"]
     actionable_confidence: float
     project_key: str | None
     project_confidence: float
