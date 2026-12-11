@@ -10,12 +10,17 @@ Agent that reads a test Slack channel, triages each message, files GitHub issues
 ## Git workflow
 - Never commit to `main` directly. One feature branch per change: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`, `refactor/…`.
 - Conventional Commits: `type(scope): summary`, imperative mood, ≤72 chars.
+- Before every commit, invoke the `caveman:caveman-commit` skill to write the message. Always include a body, even for small changes: say what changed and why it was needed, in clear full sentences. The no-attribution rule above still applies.
 - Open a PR with `gh pr create` for every branch. Never merge; the user merges.
 
 ## Architecture rules
 - Claude decides; code enforces. Claude returns structured decisions only. Project→repo→assignee mapping, confidence thresholds, allowlists, and idempotency live in code (`config/projects.yaml`, `src/triage_agent/rules.py`).
 - All Slack/GitHub writes go through `src/triage_agent/actions.py` and respect `DRY_RUN` (default `true`).
 - Only the configured test channel and test repos. Never touch other channels or repos.
+
+## Skills to invoke while building
+- Designing or restructuring a module: `mattpocock-skills:codebase-design`. Aim for deep modules; inject the Claude, Slack, and GitHub adapters so tests and evals swap in fakes.
+- Writing text an agent reads (this file, `src/triage_agent/prompts.py`, skills): `mattpocock-skills:writing-for-agents`.
 
 ## Logging (required on every code path)
 Log to `logs/agent.jsonl` and the console. Every line has `ts`, `run_id`, `trace_id`, `channel`, `message_ts`, `dry_run`, `type`. Four types:
