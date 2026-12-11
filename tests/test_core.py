@@ -20,6 +20,7 @@ def triage(**changes) -> TriageDecision:
         "project_key": "web",
         "project_confidence": 0.9,
         "is_vague": False,
+        "has_multiple_issues": False,
         "missing_details": [],
         "title": "t",
         "body": "b",
@@ -40,6 +41,7 @@ def triage(**changes) -> TriageDecision:
         ({"project_confidence": 0.5}, "ask_project"),
         ({"project_confidence": float("nan")}, "ask_project"),
         ({"is_vague": True}, "ask_details"),
+        ({"has_multiple_issues": True}, "ask_split"),
     ],
 )
 def test_judge_triage(changes, action):
@@ -61,6 +63,7 @@ def test_store_claims_once_and_counts_rounds(tmp_path):
     assert not store.claim("C1", "1.0")
     store.release("C1", "1.0")
     assert store.claim("C1", "1.0")
+    assert Store(tmp_path / "state.db").claim("C1", "1.0")  # unfinished claim, new process
 
     assert store.ask("C1", "1.0", "U1") == 1
     assert store.ask("C1", "1.0", "U1") == 2

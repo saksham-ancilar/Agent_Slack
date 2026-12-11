@@ -21,6 +21,8 @@ class Store:
                 PRIMARY KEY (channel, thread_ts));
             """
         )
+        # A claim with no outcome means the last run died mid-message. One process per database.
+        self._db.execute("DELETE FROM messages WHERE outcome IS NULL")
 
     def _run(self, sql: str, *args) -> tuple[list, int]:
         """Execute and fetch under one lock. Returns (rows, rowcount)."""
